@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All About Kiwi Birds</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        /* Header Styles */
+        header {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+        }
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        /* Navigation Bar */
+        nav {
+            background-color: #34495e;
+            padding: 10px 0;
+            text-align: center;
+            position: sticky; /* Makes the nav stick to the top */
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 8px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        nav ul li a:hover {
+            background-color: #557088;
+        }
+        /* Main Content Area */
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        /* Section Styling */
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+        section h2 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        section p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+        section img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        /* Accordion / Expandable Content */
+        .accordion-item {
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .accordion-header {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-header:hover {
+            background-color: #2980b9;
+        }
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+        .accordion-header.active::after {
+            content: '-';
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            padding: 15px 20px;
+            background-color: #ecf0f1;
+            display: none; /* Hidden by default */
+        }
+        /* Image Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+            header h1 {
+                font-size: 2.2em;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            section h2 {
+                font-size: 1.8em;
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li {
+                margin: 5px 0;
+            }
+        }
+        /* Footer Styles */
+        footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to the World of Kiwi Birds!</h1>
+        <p>A comprehensive guide to New Zealand's iconic nocturnal bird</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#characteristics">Characteristics</a></li>
+            <li><a href="#habitat">Habitat & Diet</a></li>
+            <li><a href="#reproduction">Reproduction</a></li>
+            <li><a href="#conservation">Conservation</a></li>
+            <li><a href="#fun-facts">Fun Facts</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <section id="introduction">
+            <h2>Introduction to the Kiwi</h2>
+            <p>The kiwi is a unique and fascinating flightless bird endemic to New Zealand. It is the national symbol of New Zealand, and its distinctive appearance and nocturnal habits make it one of the most recognizable birds in the world. There are five recognized species of kiwi, all belonging to the genus *Apteryx* and family Apterygidae.</p>
+            <p>Kiwi are unusual among birds for their many mammal-like characteristics. They have highly developed senses of smell and touch, long whiskers (vibrissae) around their bill, and bones filled with marrow, unlike the hollow bones of most birds. These adaptations allow them to thrive in their forest habitats, searching for food in the dark.</p>
+            <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Brown_kiwi_apteryx_mantelli.jpg/800px-Brown_kiwi_apteryx_mantelli.jpg)" alt="Brown Kiwi bird">
+            <p>Their name comes from their distinctive call, a shrill "kee-wee kee-wee" that echoes through the nocturnal forest. Despite their small size, they lay the largest egg in relation to their body size of any bird species. These shy, elusive birds are a treasure of New Zealand's natural heritage, facing numerous threats that make their conservation a critical priority.</p>
+        </section>
+        <section id="characteristics">
+            <h2>Unique Characteristics</h2>
+            <p>Kiwi birds possess several remarkable traits that set them apart from most other avian species:</p>
+            <ul>
+                <li><strong>Flightless:</strong> Kiwi have vestigial wings about 5 cm (2 inches) long, tucked away under their fluffy, hair-like feathers. They do not fly.</li>
+                <li><strong>Nocturnal:</strong> They are active predominantly at night, using their excellent senses of smell and hearing to navigate and find food.</li>
+                <li><strong>Exceptional Sense of Smell:</strong> Unlike most birds, kiwi have nostrils at the tip of their long, sensitive bill. This allows them to sniff out invertebrates and other food underground.</li>
+                <li><strong>Mammal-like Bones:</strong> Their bones are heavy and marrow-filled, more like a mammal's than a bird's, contributing to their non-flying nature.</li>
+                <li><strong>Whiskers:</strong> They have prominent tactile vibrissae (whiskers) around their gape, which help them feel their way in the dark.</li>
+                <li><strong>Large Eggs:</strong> A kiwi egg can weigh up to 450 grams (1 lb) and is about 20% of the female's body weight – a record among birds.</li>
+                <li><strong>Strong Legs:</strong> Their powerful legs and feet account for a significant portion of their body weight, enabling them to run quickly and powerfully defend themselves.</li>
+            </ul>
+            <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Head_of_a_kiwi%2C_Northland%2C_New_Zealand_-_edit.jpg/800px-Head_of_a_kiwi%2C_Northland%2C_New_Zealand_-_edit.jpg)" alt="Close-up of a kiwi bird's head">
+            <h3>Species of Kiwi</h3>
+            <div class="accordion-item">
+                <div class="accordion-header">Brown Kiwi (North Island Brown Kiwi)</div>
+                <div class="accordion-content">
+                    <p>The most common and widespread species, found throughout the North Island. They are highly adaptable and can live in various habitats, from native forests to farmlands and suburban areas. Known for their robust build and being quite vocal.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">Great Spotted Kiwi (Roroa)</div>
+                <div class="accordion-content">
+                    <p>The largest of the kiwi species, found in the high-altitude forests of the South Island. They have a more distinctive spotted plumage and a powerful digging bill. They are shy and generally found in more pristine habitats.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">Little Spotted Kiwi (Kiwi Pukupuku)</div>
+                <div class="accordion-content">
+                    <p>The smallest kiwi species, now restricted to a few predator-free islands and a mainland sanctuary. They are nocturnal and primarily insectivorous. Their feathers have fine spots, giving them a grizzled appearance.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">Rowi (Okarito Brown Kiwi)</div>
+                <div class="accordion-content">
+                    <p>A rare species found only in the Ōkārito forest on the West Coast of the South Island. They are genetically distinct and known for sometimes laying more than one clutch of eggs per breeding season.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">Tokoeka (Southern Brown Kiwi)</div>
+                <div class="accordion-content">
+                    <p>Found in the southwest of the South Island, Stewart Island (Rakiura), and parts of Fiordland. They are known for distinct populations, with the Stewart Island Tokoeka being diurnal (active during the day) due to an absence of introduced predators like stoats.</p>
+                </div>
+            </div>
+        </section>
+        <section id="habitat">
+            <h2>Habitat and Diet</h2>
+            <p>Kiwi are primarily found in New Zealand's native forests and scrublands, though some adaptable species like the Brown Kiwi can also inhabit exotic pine forests, farmlands, and even some urban fringes. Their preferred habitat offers dense undergrowth for shelter during the day and soft, moist ground for foraging at night.</p>
+            <p>Different species have slightly varied preferences. For example, the Great Spotted Kiwi prefers high-altitude montane forests, while the Rowi is specific to the Okarito forest. What all habitats share is the need for sufficient cover from predators and a rich supply of food.</p>
+            <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Fiordland_National_Park%2C_New_Zealand.jpg/800px-Fiordland_National_Park%2C_New_Zealand.jpg)" alt="Dense native forest, kiwi habitat">
+            
+            <h3>Diet: What do Kiwis Eat?</h3>
+            <p>Kiwi are omnivores, but their diet mainly consists of invertebrates. They use their long, sensitive bills to probe the ground for food. Their keen sense of smell helps them detect prey even under several inches of soil.</p>
+            <ul>
+                <li><strong>Worms:</strong> Earthworms are a staple of their diet, providing a significant source of nutrition.</li>
+                <li><strong>Insects:</strong> They eat a variety of insects and their larvae, including beetles, cicadas, wētā, and grubs.</li>
+                <li><strong>Spiders:</strong> Various spider species also form part of their diet.</li>
+                <li><strong>Fungi:</strong> Fungi, especially those growing under the forest floor, are occasionally consumed.</li>
+                <li><strong>Fallen Fruit & Berries:</strong> In season, they will supplement their diet with fallen fruits and berries.</li>
+                <li><strong>Small Crayfish & Frogs:</strong> On rarer occasions, if available, they might also eat small amphibians or freshwater crustaceans.</li>
+            </ul>
+            <p>A single kiwi can consume thousands of invertebrates in a night, playing an important role in the forest ecosystem by aerating the soil as they dig.</p>
+        </section>
+        <section id="reproduction">
+            <h2>Reproduction and Life Cycle</h2>
+            <p>Kiwi typically form monogamous pairs that can last for many years, sometimes even a lifetime. Breeding usually occurs between late winter and early summer, but some species can breed year-round if conditions are favorable.</p>
+            <p>The female kiwi lays one of the largest eggs relative to her body size of any bird. The egg itself can be up to 20% of her body weight, making the laying process quite arduous. Typically, one to two eggs are laid in a burrow, hollow log, or under dense vegetation. The male usually takes on the primary incubation duties, which can last for 70 to 85 days – one of the longest incubation periods among birds.</p>
+            <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/e/ee/Apteryx_mantelli_nest.jpg)" alt="Kiwi egg in a nest">
+            <p>Kiwi chicks hatch fully feathered and with their eyes open, a state known as precocial. They are independent from a very young age and do not rely on their parents for feeding. They emerge from the nest after about a week and soon begin foraging for themselves. Young kiwi are highly vulnerable to predators, with a very low survival rate in areas with introduced mammals.</p>
+            <p>It takes several years for a kiwi to reach sexual maturity, typically between 3 to 5 years for females and 1 to 2 years for males. Their lifespan in the wild can be up to 50 years.</p>
+        </section>
+        <section id="conservation">
+            <h2>Conservation Status and Threats</h2>
+            <p>All five species of kiwi are classified as threatened. Their populations have suffered dramatic declines since human arrival in New Zealand, primarily due to habitat loss and, most critically, predation by introduced mammalian predators.</p>
+            <h3>Major Threats:</h3>
+            <ul>
+                <li><strong>Introduced Predators:</strong> Stoats, ferrets, cats, and dogs are devastating to kiwi populations. Stoats, in particular, are responsible for the death of an estimated 95% of kiwi chicks in unprotected areas. Adult kiwi are generally too large for stoats, but dogs can easily kill them.</li>
+                <li><strong>Habitat Loss and Fragmentation:</strong> While not as severe as predation, historical and ongoing clearing of native forests for agriculture and development has reduced and fragmented kiwi habitat.</li>
+                <li><strong>Road Kill:</strong> As kiwi territories overlap with human settlements and roads, vehicle collisions pose a threat, especially for species like the North Island Brown Kiwi.</li>
+                <li><strong>Disease:</strong> Though less understood, some diseases can impact kiwi populations.</li>
+            </ul>
+            <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Stoat-on-Mount-Ruapehu.jpg/800px-Stoat-on-Mount-Ruapehu.jpg)" alt="Stoat, a major predator of kiwi">
+            <h3>Conservation Efforts:</h3>
+            <p>New Zealand is highly committed to saving the kiwi. Extensive conservation efforts are underway:</p>
+            <ul>
+                <li><strong>Predator Control:</strong> Intensive trapping and poisoning programs are implemented in kiwi habitats to reduce stoat, ferret, and possum numbers.</li>
+                <li><strong>Kiwi Sanctuaries and mainland islands:</strong> Specific areas are managed as predator-free zones, either through island eradication or by creating fenced sanctuaries.</li>
+                <li><strong>Operation Nest Egg (ONE):</strong> This program involves collecting kiwi eggs from the wild, incubating them in captivity, and raising the chicks in predator-free environments until they are large enough to fend off stoats (around 1kg). Once they reach a safe weight, they are returned to their natural habitat. This significantly increases chick survival rates.</li>
+                <li><strong>Translocations:</strong> Moving kiwi to predator-free islands to establish new populations.</li>
+                <li><strong>Community Involvement:</strong> Widespread community groups and volunteers contribute to monitoring, predator trapping, and awareness campaigns.</li>
+            </ul>
+            <p>Thanks to these dedicated efforts, some kiwi populations are showing signs of recovery, offering hope for the future of New Zealand's beloved national bird.</p>
+        </section>
+        <section id="fun-facts">
+            <h2>Fun Facts About Kiwis</h2>
+            <ul>
+                <li><strong>The Name:</strong> The word "kiwi" is derived from the Māori language, reflecting the bird's distinctive call.</li>
+                <li><strong>National Symbol:</strong> The kiwi bird is such an iconic symbol of New Zealand that the term "Kiwi" is also an informal demonym for New Zealanders themselves.</li>
+                <li><strong>Nocturnal Hunters:</strong> They have a very poor sense of sight, which is why they are nocturnal and rely heavily on their sense of smell and touch to find food.</li>
+                <li><strong>Long Lifespan:</strong> Kiwis can live for a very long time in the wild, sometimes up to 50 years, given the right conditions.</li>
+                <li><strong>Feathers like Hair:</strong> Unlike most birds with neatly structured feathers, kiwi feathers are shaggy and hair-like, providing excellent insulation.</li>
+                <li><strong>Biggest Egg:</strong> The female kiwi lays an egg that is proportionately the largest of any bird in the world, occupying about 20% of her body volume.</li>
+                <li><strong>Strong Legs for Running:</strong> Their powerful legs make up about one-third of their body weight, allowing them to run at impressive speeds for their size.</li>
+                <li><strong>More Developed Olfactory Bulb:</strong> Their olfactory bulb (the part of the brain that processes smell) is the largest in proportion to body mass of any bird, reflecting their reliance on scent.</li>
+            </ul>
+            <p>These unique adaptations highlight the kiwi's incredible evolutionary journey in New Zealand, an environment free of ground predators for millions of years.</p>
+        </section>
+        <section id="gallery">
+            <h2>Kiwi Gallery</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/North_Island_Brown_Kiwi.jpg/320px-North_Island_Brown_Kiwi.jpg)" alt="North Island Brown Kiwi foraging">
+                    <div class="gallery-caption">North Island Brown Kiwi foraging at night.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Apteryx_haastii_-_Cape_Clear_Island.jpg/320px-Apteryx_haastii_-_Cape_Clear_Island.jpg)" alt="Great Spotted Kiwi">
+                    <div class="gallery-caption">Great Spotted Kiwi, the largest species.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Apteryx_owenii.jpg/320px-Apteryx_owenii.jpg)" alt="Little Spotted Kiwi">
+                    <div class="gallery-caption">Little Spotted Kiwi, smallest of the kiwi family.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Kiwi_chick.jpg/320px-Kiwi_chick.jpg)" alt="Kiwi chick">
+                    <div class="gallery-caption">A newly hatched kiwi chick. They are fully feathered.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Brown_Kiwi_nose.jpg/320px-Brown_Kiwi_nose.jpg)" alt="Kiwi bill with nostrils">
+                    <div class="gallery-caption">Close-up of a kiwi's bill, showing nostrils at the tip.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="[upload.wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Kiwi_in_forest.jpg/320px-Kiwi_in_forest.jpg)" alt="Kiwi in native bush">
+                    <div class="gallery-caption">A kiwi bird exploring its dense forest habitat.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2023 All About Kiwi Birds. Information compiled for educational purposes.</p>
+        <p>Adopt a Kiwi, Save a Species! Learn more at <a href="[kiwisforkiwi.org](https://www.kiwisforkiwi.org/)" target="_blank" style="color: #3498db;">Kiwis for Kiwi</a>.</p>
+    </footer>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                header.classList.toggle('active');
+                if (content.style.display === 'block') {
+                    content.style.display = 'none';
+                } else {
+                    content.style.display = 'block';
+                }
+            });
+        });
+        // Simple alert on image hover (just an example of JS interaction)
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            img.addEventListener('mouseover', function() {
+                // You could do something more complex here, like showing a larger image
+                // console.log("Hovering over " + this.alt);
+            });
+        });
+        // Dynamic footer year (for demonstration)
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const currentYear = new Date().getFullYear();
+            const footerText = document.querySelector('footer p');
+            if (footerText) {
+                footerText.innerHTML = `&copy; ${currentYear} All About Kiwi Birds. Information compiled for educational purposes.`;
+            }
+        });
+    </script>
+</body>
+</html>
